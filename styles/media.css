@@ -1,0 +1,236 @@
+.menuIcon {
+  border: 2px solid #ccc;
+  color: #ccc;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  display: none;
+}
+.menu {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 5px;
+}
+
+@media (max-width: 1200px) {
+  nav > input:checked ~ .menu {
+    bottom: 0;
+  }
+  .menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--dark-color);
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    transition: 0.5s;
+    bottom: -100%;
+  }
+  .menu .innerBox {
+    width: 700px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+  .menu .left-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+  .menu .left-side img {
+    width: 140px;
+  }
+  .menu .left-side ul {
+    width: 100%;
+    height: 50vh;
+    overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    padding-right: 15px;
+  }
+  .menu .left-side ul li {
+    list-style: none;
+    border-bottom: 1px solid #ccc;
+  }
+  .menu .left-side ul li a:hover {
+    color: var(--main-color);
+  }
+  .menu .left-side ul li a {
+    transition: 0.5s;
+    padding: 13px 3px;
+    font-size: 18px;
+    text-decoration: none;
+    color: var(--white-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .menu .left-side ul li a label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .menu .left-side ul li a i {
+    font-size: 13px;
+  }
+  .menu .right-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .menu .right-side .top {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  .menu .right-side .top .close {
+    width: 40px;
+    height: 40px;
+    color: #000;
+    transition: 0.5s;
+    cursor: pointer;
+    align-self: flex-end;
+    background-color: var(--main-color);
+  }
+  .menu .right-side .top .close:hover {
+    background-color: var(--secondary-color);
+  }
+  .menu .right-side .top .input-group {
+    border: 1px solid #ccc;
+  }
+  .menu .right-side .top .input-group input {
+    width: 100%;
+    padding-left: 20px;
+  }
+  .menu .right-side .top .input-group i {
+    width: 50px;
+  }
+  .menu .right-side .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .menu .right-side .bottom img {
+    width: 140px;
+  }
+  .menu .right-side .bottom p {
+    font-size: 14px;
+  }
+  .menu .right-side .bottom .social {
+    display: flex;
+    gap: 10px;
+  }
+  .menu .left-side ul li input:checked ~ .dropDown-links {
+    display: flex;
+  }
+  .menu .left-side ul li .dropDown-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 15px 15px;
+    display: none;
+  }
+  .menu .left-side ul li .dropDown-links a {
+    padding: 0;
+    font-size: 14px;
+  }
+
+  .menuIcon {
+    display: flex;
+  }
+
+  nav .left > *:not(:first-child),
+  nav .right {
+    display: none;
+  }
+  header .data h1 {
+    font-size: 85px;
+  }
+  section .container {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+@media (max-width: 992px) {
+  aside {
+    display: none;
+    visibility: hidden;
+    width: 0;
+    overflow: hidden;
+  }
+  main {
+    padding: 30px 5%;
+    width: 100%;
+  }
+  header {
+    height: 60vh;
+  }
+  header .data h1 {
+    font-size: 70px;
+  }
+  header .slider-image div {
+    width: 120px;
+    height: 80px;
+  }
+  section .container {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 768px) {
+  header {
+    margin: 0;
+  }
+  .menu .innerBox {
+    position: relative;
+    width: 90%;
+    height: 90vh;
+    grid-template-columns: 1fr;
+    overflow-y: scroll;
+  }
+  .menu .innerBox .left-side ul {
+    height: auto;
+  }
+  .menu .right-side .top .close {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+  }
+  header .data h1 {
+    font-size: 55px;
+  }
+  header .slider-image div {
+    width: 100px;
+    height: 60px;
+  }
+  header .data {
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+  }
+}
+@media (max-width: 576px) {
+  header .data h1 {
+    font-size: 40px;
+  }
+  header .slider-image {
+    display: none;
+  }
+  header {
+    height: 50vh;
+  }
+  section .container {
+    grid-template-columns: repeat(1, 1fr) !important;
+  }
+}
